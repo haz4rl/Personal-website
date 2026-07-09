@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZIE HERBERT— AI Systems & Product Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F1EA;
+            --charcoal: #1A1A1A;
+            --sage: #2E7D32;
+            --border: #1A1A1A;
+            --text-muted: #6B6B6B;
+            --text-body: #2D2D2D;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ─── Split Layout ─── */
+        .site-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ─── LEFT COLUMN (Fixed) ─── */
+        .left-column {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40vw;
+            height: 100vh;
+            background: var(--bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4rem 3.5rem;
+            z-index: 100;
+        }
+
+        .left-column .brand {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-column h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 5.5vw, 6.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-intro {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.6;
+            max-width: 85%;
+            margin-bottom: 2rem;
+        }
+
+        .profile-intro p {
+            margin-bottom: 0.75rem;
+        }
+
+        .profile-intro .aspiration {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--sage);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .left-column .status-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .left-column .status-tag .accent {
+            color: var(--sage);
+        }
+
+        .left-column .social-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 2rem;
+        }
+
+        .social-box {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .social-box:hover {
+            background: var(--charcoal);
+            color: var(--bg);
+            border-color: var(--charcoal);
+        }
+
+        .social-box svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .audio-toggle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--charcoal);
+            height: 44px;
+            padding: 0 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .audio-toggle:hover {
+            background: var(--charcoal);
+            color: var(--bg);
+        }
+
+        /* ─── RIGHT COLUMN (Scrollable) ─── */
+        .right-column {
+            margin-left: 40vw;
+            width: 60vw;
+            min-height: 100vh;
+        }
+
+        /* ─── SECTION 1: NAVIGATION GRID ─── */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-quadrant {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 2.5rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-quadrant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--charcoal);
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 0;
+        }
+
+        .nav-quadrant:hover::before {
+            transform: translateY(0);
+        }
+
+        .nav-quadrant:hover .quad-title,
+        .nav-quadrant:hover .quad-subtitle,
+        .nav-quadrant:hover .quad-number {
+            color: var(--bg);
+        }
+
+        .nav-quadrant:hover .quad-number {
+            border-color: var(--bg);
+        }
+
+        .nav-quadrant > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-quadrant:nth-child(1) { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .nav-quadrant:nth-child(2) { border-bottom: 1px solid var(--border); }
+        .nav-quadrant:nth-child(3) { grid-column: span 2; }
+
+        .quad-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            width: fit-content;
+            padding: 0.25rem 0.6rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .quad-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            transition: color 0.4s ease;
+        }
+
+        .quad-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.5;
+            max-width: 500px;
+            transition: color 0.4s ease;
+        }
+
+        /* ─── SECTION 2: SHOWCASE ─── */
+        .showcase-section {
+            padding: 5rem 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            opacity: 0.3;
+        }
+
+        .section-header .section-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .projects-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: 8px 8px 0 var(--charcoal);
+            transform: translate(-2px, -2px);
+        }
+
+        .project-card:nth-child(even) {
+            direction: rtl;
+        }
+
+        .project-card:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .project-visual {
+            position: relative;
+            min-height: 320px;
+            background: linear-gradient(135deg, #E8E4DC 0%, #D5D0C6 50%, #C8C2B8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(26, 26, 26, 0.03) 10px,
+                rgba(26, 26, 26, 0.03) 20px
+            );
+            pointer-events: none;
+        }
+
+        .project-visual .visual-placeholder {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            z-index: 1;
+            text-align: center;
+            line-height: 2;
+        }
+
+        .project-visual .visual-placeholder .placeholder-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.4;
+        }
+
+        .project-info {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-meta {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--sage);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.70rem;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .launch-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.9rem 1.8rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: fit-content;
+            text-decoration: none;
+        }
+
+        .launch-btn:hover {
+            background: var(--charcoal);
+            color: var(--bg);
+            border-color: var(--charcoal);
+        }
+
+        .launch-btn .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .launch-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ─── SECTION 3: CONTACT ─── */
+        .contact-section {
+            padding: 5rem 3rem;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-section .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            padding: 1rem 0;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-bottom-color: var(--sage);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #B8B4AC;
+            font-weight: 300;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1.1rem 2.5rem;
+            background: var(--charcoal);
+            color: var(--bg);
+            border: 1px solid var(--charcoal);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--sage);
+            border-color: var(--sage);
+        }
+
+        .submit-btn .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ─── FOOTER ─── */
+        .site-footer {
+            padding: 2rem 3rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .left-column {
+                width: 35vw;
+                padding: 3rem 2rem;
+            }
+            .right-column {
+                margin-left: 35vw;
+                width: 65vw;
+            }
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+            .project-card:nth-child(even) {
+                direction: ltr;
+            }
+            .project-visual {
+                min-height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-wrapper {
+                flex-direction: column;
+            }
+            .left-column {
+                position: relative;
+                width: 100%;
+                height: auto;
+                min-height: 50vh;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 3rem 1.5rem;
+            }
+            .left-column .brand {
+                margin-bottom: 2rem;
+            }
+            .left-column h1 {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+            .profile-intro {
+                max-width: 100%;
+            }
+            .right-column {
+                margin-left: 0;
+                width: 100%;
+            }
+            .nav-grid {
+                min-height: auto;
+                grid-template-columns: 1fr;
+            }
+            .nav-quadrant {
+                padding: 2rem 1.5rem;
+                border-right: none !important;
+            }
+            .nav-quadrant:nth-child(1),
+            .nav-quadrant:nth-child(2),
+            .nav-quadrant:nth-child(3) {
+                border-bottom: 1px solid var(--border);
+            }
+            .showcase-section,
+            .contact-section {
+                padding: 3rem 1.5rem;
+            }
+            .project-info {
+                padding: 1.5rem;
+            }
+            .site-footer {
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--charcoal);
+        }
+
+        /* ─── SELECTION ─── */
+        ::selection {
+            background: var(--sage);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="8 - Dean Blunt - Topic (128k).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="site-wrapper">
+        <aside class="left-column">
+            <div class="brand">
+                <h1>HAZIE<br>HERBERT</h1>
+                
+                <div class="profile-intro">
+                    <p>Nigerian computer science graduate from the University of Debrecen. Bridging code architecture with interactive system design.</p>
+                    <p class="aspiration">// Focus: AI / ML Engineering</p>
+                </div>
+
+                <div class="status-tag">
+                    <span class="accent">Audio: On</span>
+                </div>
+            </div>
+            
+            <!-- ─── UPDATED: EXPLICIT PRODUCTION PROFILES ─── -->
+            <div class="social-row">
+                <a href="https://github.com/haz4rl" target="_blank" rel="noopener noreferrer" class="social-box sound-trigger-click" aria-label="GitHub" title="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/hazieherbert" target="_blank" rel="noopener noreferrer" class="social-box sound-trigger-click" aria-label="LinkedIn" title="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="mailto:herberthazie@gmail.com" class="social-box sound-trigger-click" aria-label="Email" title="Email">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-21.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+                </a>
+                <button class="audio-toggle" id="audioToggle" aria-label="Toggle Audio System" title="Toggle Audio Experience">
+                    <span>Sound: On</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="right-column">
+            <section class="nav-grid" id="navigate">
+                <div class="nav-quadrant sound-trigger" onclick="scrollToSection('data-apps')">
+                    <span class="quad-number">01</span>
+                    <h3 class="quad-title">DATA APPS</h3>
+                    <p class="quad-subtitle">Streamlit pipelines & diagnostic tools for real-time analytics and ML model serving.</p>
+                </div>
+                <div class="nav-quadrant sound-trigger" onclick="scrollToSection('risk-governance')">
+                    <span class="quad-number">02</span>
+                    <h3 class="quad-title">RISK & GOVERNANCE</h3>
+                    <p class="quad-subtitle">EU AI Act frameworks, XAI audits, and responsible AI governance tooling.</p>
+                </div>
+                <div class="nav-quadrant sound-trigger" onclick="scrollToSection('experimental-ui')">
+                    <span class="quad-number">03</span>
+                    <h3 class="quad-title">UI/UX DESIGN</h3>
+                    <p class="quad-subtitle">Experimental interaction design patterns, brutalist layout configurations, and component prototyping architectures.</p>
+                </div>
+            </section>
+
+            <section class="showcase-section" id="showcase">
+                <div class="section-header">
+                    <h2>Selected Work</h2>
+                    <span class="section-line"></span>
+                    <span class="section-count">03 PROJECTS</span>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Target for Quadrant 01 (DATA APPS) -->
+                    <article class="project-card" id="data-apps">
+                        <div class="project-visual" style="padding: 0; background: #ffffff;">
+                            <iframe 
+                                src="https://blackbox-auditor.streamlit.app/?embed=true" 
+                                style="width: 100%; height: 100%; border: none; min-height: 320px; display: block;" 
+                                title="The Black-Box Auditor Live Preview"
+                                loading="lazy"
+                                allow="cross-origin-isolated">
+                            </iframe>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-number">01 // THE BLACK-BOX AUDITOR</span>
+                                <h3 class="project-title">Explainable AI Audit Dashboard</h3>
+                                <div class="project-tags">
+                                    <span class="project-tag">Python</span>
+                                    <span class="project-tag">SHAP</span>
+                                    <span class="project-tag">Streamlit</span>
+                                    <span class="project-tag">Scikit-Learn</span>
+                                </div>
+                            </div>
+                            <p class="project-desc">
+                                An enterprise model governance interface built to audit uninterpretable ensemble pipelines. Utilizing the real-world UCI German Credit dataset, the system features a live risk evaluation simulator sandbox, automated demographic disparate impact parity tracking, and technical verification mapping aligned directly with statutory EU AI Act compliance mandates.
+                            </p>
+                            <a href="https://blackbox-auditor.streamlit.app/" target="_blank" rel="noopener noreferrer" class="launch-btn sound-trigger-click">
+                                LAUNCH APP <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Target for Quadrant 02 (RISK & GOVERNANCE) -->
+                    <article class="project-card" id="risk-governance">
+                        <div class="project-visual" style="padding: 0; background: #ffffff;">
+                            <iframe 
+                                src="https://pipeline-orchestrator.streamlit.app/?embed=true" 
+                                style="width: 100%; height: 100%; border: none; min-height: 320px; display: block;" 
+                                title="Pipeline Orchestrator Live Preview"
+                                loading="lazy"
+                                allow="cross-origin-isolated">
+                            </iframe>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-number">02 // PIPELINE ORCHESTRATOR</span>
+                                <h3 class="project-title">Real-Time Data Pipeline UI</h3>
+                                <div class="project-tags">
+                                    <span class="project-tag">Streamlit</span>
+                                    <span class="project-tag">Apache Airflow</span>
+                                    <span class="project-tag">PostgreSQL</span>
+                                </div>
+                            </div>
+                            <p class="project-desc">
+                                An end-to-end data pipeline management interface with real-time monitoring, automated alerting, and drag-and-drop workflow configuration for ETL processes at scale.
+                            </p>
+                            <a href="https://pipeline-orchestrator.streamlit.app/" target="_blank" rel="noopener noreferrer" class="launch-btn sound-trigger-click">
+                                LAUNCH APP <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Target for Quadrant 03 (UI/UX DESIGN - MIDNIGHT ARCHIVE) -->
+                    <article class="project-card" id="experimental-ui">
+                        <div class="project-visual" style="padding: 0; background: #000000;">
+                            <iframe 
+                                src="https://midnightarch1ve.vercel.app" 
+                                style="width: 100%; height: 100%; border: none; min-height: 320px; display: block;" 
+                                title="Midnight Archive Live Preview"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-number">03 // MIDNIGHT ARCHIVE</span>
+                                <h3 class="project-title">Experimental Typographic UI System</h3>
+                                <div class="project-tags">
+                                    <span class="project-tag">HTML5</span>
+                                    <span class="project-tag">CSS Modules</span>
+                                    <span class="project-tag">Vanilla JS</span>
+                                    <span class="project-tag">Interaction Design</span>
+                                </div>
+                            </div>
+                            <p class="project-desc">
+                                A radical departure from standard component design patterns. This live interface explores brutalist layouts, kinetic text interactions, absolute layout overlaps, and alternative navigation schemes engineered to challenge conventional user experiences while preserving stark, raw minimalism.
+                            </p>
+                            <a href="https://midnightarch1ve.vercel.app" target="_blank" rel="noopener noreferrer" class="launch-btn sound-trigger-click">
+                                LAUNCH PROTOTYPE <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="contact-section" id="contact">
+                <div class="section-header">
+                    <h2>Let's Connect</h2>
+                    <span class="section-line"></span>
+                    <span class="section-count">GET IN TOUCH</span>
+                </div>
+
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! (Demo)');">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project">Your Message</label>
+                        <textarea id="project" name="project" placeholder="Drop a message I'll get back to you as soon as possible." required></textarea>
+                    </div>
+                    <div class="submit-btn sound-trigger-click" onclick="this.closest('form').dispatchEvent(new Event('submit'))" style="cursor: pointer;">
+                        SEND  <span class="arrow">→</span>
+                    </div>
+                </form>
+            </section>
+
+            <footer class="site-footer">
+                <div class="footer-left">
+                    © Hazie Herbert — ALL RIGHTS RESERVED
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ─── AUDIO ENGINE CONTROL PANEL ───
+        let isMuted = false;
+        let audioCtx = null;
+        let hasInteracted = false;
+        const bgMusic = document.getElementById('bgMusic');
+
+        bgMusic.volume = 0.15;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function triggerMusicOnInteraction() {
+            if (hasInteracted || isMuted) return;
+            hasInteracted = true;
+            
+            initAudio();
+            
+            bgMusic.play()
+                .then(() => console.log("Audio playing successfully."))
+                .catch(err => {
+                    console.log("Audio playback blocked by security policy. Retrying on next interface click...", err);
+                    hasInteracted = false; 
+                });
+            
+            document.removeEventListener('click', triggerMusicOnInteraction);
+            document.removeEventListener('touchstart', triggerMusicOnInteraction);
+        }
+
+        document.addEventListener('click', triggerMusicOnInteraction);
+        document.addEventListener('touchstart', triggerMusicOnInteraction);
+
+        function playSynthSound(type) {
+            if (isMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'hover') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1200, now);
+                gainNode.gain.setValueAtTime(0.015, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+                gainNode.gain.setValueAtTime(0.12, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+        }
+
+        document.querySelectorAll('.sound-trigger').forEach(el => {
+            el.addEventListener('mouseenter', () => playSynthSound('hover'));
+            el.addEventListener('click', () => playSynthSound('click'));
+        });
+
+        document.querySelectorAll('.sound-trigger-click').forEach(el => {
+            el.addEventListener('click', () => playSynthSound('click'));
+        });
+
+        const toggleBtn = document.getElementById('audioToggle');
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            isMuted = !isMuted;
+            if (isMuted) {
+                bgMusic.pause();
+                toggleBtn.innerText = "Sound: Off";
+                document.querySelector('.status-tag .accent').innerText = "Audio: Off";
+            } else {
+                initAudio();
+                hasInteracted = true;
+                bgMusic.play().catch(err => console.log(err));
+                toggleBtn.innerText = "Sound: On";
+                document.querySelector('.status-tag .accent').innerText = "Audio: On";
+                playSynthSound('click');
+            }
+        });
+    </script>
+</body>
+</html>
